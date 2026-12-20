@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Rental Management</title>
+
+
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" 
+   integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+    <div class="container mt-5">
+
+        <h2 class="text-center mb-4">House Rental Management</h2>
+
+
+        <div class="form-container">
+
+            <h4 class="mb-3">Property Details</h4>
+
+            <form id="propertyForm">
+
+                <div class="form-group">
+                    <label for="propertyName">Property Name</label>
+                    <input type="text" class="form-control" id="propertyName" placeholder="Enter Property Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location</label>
+                    <input type="text" class="form-control" id="location" placeholder="Enter Location">
+                </div>
+
+                <div class="form-group">
+                    <label for="rent">Rent</label>
+                    <input type="number" class="form-control" id="rent" placeholder="Enter Rent">
+                </div>
+
+                <div class="form-group">
+                    <label for="rooms">Rooms</label>
+                    <input type="number" class="form-control" id="rooms" placeholder="Enter Number of Rooms">
+                </div>
+
+                <div class="form-group">
+                    <label for="ownerDetails">Owner Details</label>
+                    <input type="text" class="form-control" id="ownerDetails" placeholder="Enter Owner Details">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Property Status</label>
+                    <select class="form-control" id="status">
+                        <option value="">Select Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Rented">Rented</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                    Add Property
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <h3 class="text-center mt-5 mb-4">Property List</h3>
+
+        <div class="row" id="propertyContainer">
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script src="./assets/js/app.js"></script>
+
+</body>
+
+</html>
+
+
+
+
