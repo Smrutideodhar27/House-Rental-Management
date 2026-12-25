@@ -17,14 +17,7 @@ function saveToLocalStorage() {
     localStorage.setItem("propertyArr", JSON.stringify(propertyArr));
 }
 
-function snackBar(msg, icon) {
-    Swal.fire({
-        title: msg,
-        icon: icon,
-        timer: 2000,
-        showConfirmButton: false
-    });
-}
+
 
 // Create Property
 function onPropertyCreate(e) {
@@ -46,9 +39,15 @@ function onPropertyCreate(e) {
 
     propertyForm.reset();
 
-    snackBar("Property Added Successfully!", "success");
 
     cl(propertyArr);
+
+Swal.fire({
+        title: "Property Added Successfully!",
+        icon: "success",
+        timer: 2000,
+        showConfirmButton: false
+    });
 }
 
 propertyForm.addEventListener("submit", onPropertyCreate);
