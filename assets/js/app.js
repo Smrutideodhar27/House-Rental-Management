@@ -115,7 +115,7 @@ function onEdit (id) {
     rentControl.value = EDIT_OBJ.rent;
     roomsControl.value = EDIT_OBJ.rooms;
     ownerDetailsControl.value = EDIT_OBJ.ownerDetails;
-    statusControl.value = EDIT_OBJ.status;
+    statusControl.value = EDIT_OBJ.status || "Available";
     
     SubmitBtn.classList.add('d-none');
     UpdateBtn.classList.remove('d-none');
