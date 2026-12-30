@@ -11,6 +11,10 @@ const roomsControl = document.getElementById("rooms");
 const ownerDetailsControl = document.getElementById("ownerDetails");
 const statusControl = document.getElementById("status");
 
+const SubmitBtn = document.getElementById('SubmitBtn');
+const UpdateBtn = document.getElementById('UpdateBtn');
+const CancelBtn = document.getElementById('CancelBtn');
+
 let propertyArr = JSON.parse(localStorage.getItem("propertyArr")) || [];
 
 function saveToLocalStorage() {
@@ -98,3 +102,62 @@ function createcards(arr) {
 }
 
 createcards(propertyArr);
+
+
+// ================== EDIT =======================================
+
+function onEdit (id) {
+    let EDIT_ID = id;
+    propertyForm.setAttribute('edit-id', EDIT_ID)
+    let EDIT_OBJ = propertyArr.find( f => f.propertyId == EDIT_ID);
+    propertyNameControl.value = EDIT_OBJ.propertyName;
+    locationControl.value = EDIT_OBJ.location;
+    rentControl.value = EDIT_OBJ.rent;
+    roomsControl.value = EDIT_OBJ.rooms;
+    ownerDetailsControl.value = EDIT_OBJ.ownerDetails;
+    statusControl.value = EDIT_OBJ.status;
+    
+    SubmitBtn.classList.add('d-none');
+    UpdateBtn.classList.remove('d-none');
+    CancelBtn.classList.remove('d-none');
+
+}
+
+
+// =============================== UPDATE ==============================
+
+
+function onUpdate(){
+  let UPDATED_ID = propertyForm.getAttribute('edit-id');
+  let UPDATED_OBJ = {
+        propertyId: UPDATED_ID,
+        propertyName: propertyNameControl.value.trim(),
+        location: locationControl.value.trim(),
+        rent: Number(rentControl.value),
+        rooms: Number(roomsControl.value),
+        ownerDetails: ownerDetailsControl.value.trim(),
+        status: statusControl.value
+  }
+  let getIndex = propertyArr.findIndex(f => f.propertyId == UPDATED_ID);
+  propertyArr[getIndex] = UPDATED_OBJ;
+
+  saveToLocalStorage();
+
+  propertyForm.reset();
+  createcards(propertyArr);
+
+  SubmitBtn.classList.remove('d-none');
+  UpdateBtn.classList.add('d-none');
+  CancelBtn.classList.add('d-none');
+}
+//  Cancel Btn
+
+function onCancel(){
+    propertyForm.reset();
+    SubmitBtn.classList.remove('d-none');
+    UpdateBtn.classList.add('d-none');
+    CancelBtn.classList.add('d-none');
+}
+
+UpdateBtn.addEventListener('click' , onUpdate);
+CancelBtn.addEventListener('click', onCancel)
